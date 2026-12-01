@@ -58,8 +58,8 @@ function clickObject(event) {
             let lookTarget = new THREE.Vector3(); // target zoom camera angles to
             switch (clickedObject.name) { // not elegant + quite redundant but works for now 
                 case 'poster':
-                    zoomcam.set(objectWorldPos.x+1, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
-                    lookTarget.set(objectWorldPos.x + 1, objectWorldPos.y+0.1, objectWorldPos.z);
+                    zoomcam.set(objectWorldPos.x+0.5, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
+                    lookTarget.set(objectWorldPos.x + 0.5, objectWorldPos.y+0.1, objectWorldPos.z);
                     zoomIn(zoomcam, lookTarget);
                     break;
                 case 'screen_1':

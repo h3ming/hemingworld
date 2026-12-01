@@ -39,14 +39,14 @@ body {
     top: 5%;
     left: 3%;
     font-size: 1em;
-    padding: 10%;
-    /* border-radius: 1%; */
-    padding: 10px 20px;
-    /* border-style: ridge;
-    border-width: 1px; */
-    /* border-color: #bd3030; */
+    /* padding: 10%; */
+    border-radius: 1%;
+    /* padding: 10px 20px; */
+    border-style: ridge;
+    border-width: 2px;
+    border-color: #bd3030;
     background: rgb(205, 104, 54);
-    padding: 0%;
+    padding: 1%;
     display: none;
     opacity: 1;
     transition: opacity 1s;
@@ -66,7 +66,9 @@ body {
     align-items: center;
     justify-content: center;
     background-position: center;
+    /* text-overflow:ellipsis; */
     /* background: #111827; */
+    white-space: nowrap;
     color: #ffffff;
     transition: opacity 1s;
 
