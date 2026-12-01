@@ -1,21 +1,29 @@
 # Main TODOs at this point
-- [] populate dict and actually put content in popups
-- [][] be happy with how it moves + make sure camera is looking where I want it during zoomIn() for all objects 
-- [] model more stuff
-- [] fix wall texture
+- [x] populate dict and actually put content in popups
+- [x][x] be happy with how it moves + make sure camera is looking where I want it during zoomIn() for all objects 
+- [x] model more stuff
+- [x] fix wall texture
 - [] figure out better lighting?? super dark rn
+- [] add loadin screen
 
+## Camera
+- [x] fix zoomout 
 
 ### Popups
 (consider iframes??)
 - [] poster: mcr blurb on side
 - [] screen_1: transparent popup with links to other sites (finger, shrimp, my css art)
-- [] cat: some pictures of cats I've fostered and finger. this one could be kind of long we will see how it goes
+- [x] cat: some pictures of cats I've fostered and finger. this one could be kind of long we will see how it goes
+- [] blender gallery
 
 ## Modelling
-- [] blender art statue
-- [] texture cat
+- [x] blender art statue
+- [x] texture cat
 - [][] books + animation
-- [] crochet baskets (eh)
+~~- [x] crochet baskets (eh)~~
 - [] SHRIMP TANK
+- [x] blender animation
+
+# Bug tracker
+- occasionally screen flickers 
 

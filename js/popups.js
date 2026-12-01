@@ -2,19 +2,20 @@ let selectedObject = null; // for pointer hover
 let raycaster, pointer;
 let objectWorldPos = new THREE.Vector3();
 let clickedObject = null; // for clicked object
-//let lookTarget = new THREE.Vector3(); // angle the camera looks at after zooming in 
-//const lookDummy = new THREE.PerspectiveCamera(); // used only to compute the end rotation
-//let camTimeline = null;
-
-let look = new THREE.Vector3() // for tweening lookAt to make it smooth
+let look = defaultTarget.clone(); // current camera target position
+let zoomed = false;
 
 const dict = {
     'poster': 'poster-popup',
-    'screen_1': 'monitor-popup'
+    'screen_1': 'monitor-popup',
+    'shrimpbowl': 'shrimpbowl-popup',
+    'blender_cube': 'blender-popup',
+    'cat': 'cat-popup',
+    'crochet_basket': 'crochet-popup'
 }
 
 /* https://github.com/mrdoob/three.js/blob/master/examples/webgl_geometry_terrain_raycast.html*/
-function onPointerMove(event) {
+function objectHover(event) {
     if (!gltf) return; // model not loaded yet
 
     const raycaster = new THREE.Raycaster();
@@ -34,44 +35,66 @@ function onPointerMove(event) {
         selectedObject = null;
     }
 }
-window.addEventListener('pointermove', onPointerMove, false)
+window.addEventListener('pointermove', objectHover, false)
 
-function onPointerClick(event) {
+function clickObject(event) {
+     console.log('click target:', event.target.tagName, event.target.className || event.target.id,
+                '| selectedObject:', selectedObject?.name);
+    if (event.target.closest('.popup, #backButton')) return; 
     if (selectedObject) { // object can't be null
-        if (selectedObject.name in dict) {
+        if (selectedObject.name in dict && !zoomed) {
             clickedObject = selectedObject;
+            // objectWorldPos.copy(objPositions[clickedObject.name]);
             clickedObject.getWorldPosition(objectWorldPos);
-            console.log("poster at: ", objectWorldPos);
-            const zoomcam = new THREE.Vector3(); // camera position on zoom
-            let lookTarget = new THREE.Vector3(); // target camera angles to 
-            switch (clickedObject.name) {
+
+            let zoomcam = new THREE.Vector3(); // camera position on zoom
+            let lookTarget = new THREE.Vector3(); // target zoom camera angles to
+            switch (clickedObject.name) { // not elegant + quite redundant but works for now 
                 case 'poster':
-                    zoomcam.set(objectWorldPos.x+0.5, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
-                    lookTarget.set(objectWorldPos.x + 0.55, objectWorldPos.y+0.1, objectWorldPos.z);
-                    look.set(lookTarget.x, lookTarget.y, lookTarget.z); // need this for smooth lookAt rotation 
-                    console.log("looking at: ", lookTarget);
+                    zoomcam.set(objectWorldPos.x+1, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
+                    lookTarget.set(objectWorldPos.x + 1, objectWorldPos.y+0.1, objectWorldPos.z);
                     zoomIn(zoomcam, lookTarget);
                     break;
                 case 'screen_1':
+                    zoomcam.set(objectWorldPos.x+0, objectWorldPos.y + 0.1, objectWorldPos.z + 0.7);
+                    lookTarget.set(objectWorldPos.x+0, objectWorldPos.y+0.1, objectWorldPos.z);
+                    zoomIn(zoomcam, lookTarget);
+                    break;
+                case 'shrimpbowl':
+                    zoomcam.set(objectWorldPos.x+0.3, objectWorldPos.y + 0.4, objectWorldPos.z + 0.6);
+                    lookTarget.set(objectWorldPos.x+0.3, objectWorldPos.y+0.3, objectWorldPos.z);
+                    zoomIn(zoomcam, lookTarget);
+                    break;
+                case 'blender_cube':
+                    zoomcam.set(objectWorldPos.x-0.3, objectWorldPos.y+0.4, objectWorldPos.z + 0.7);
+                    lookTarget.set(objectWorldPos.x-0.3, objectWorldPos.y+0.3, objectWorldPos.z);
+                    zoomIn(zoomcam, lookTarget);
+                    break;
+                case 'cat':
                     zoomcam.set(objectWorldPos.x+0.5, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
-                    lookTarget.set(objectWorldPos.x, objectWorldPos.y+0.1, objectWorldPos.z);
-                    look.set(lookTarget.x, lookTarget.y, lookTarget.z); // need this for smooth lookAt rotation 
-                    console.log("looking at: ", lookTarget);
+                    lookTarget.set(objectWorldPos.x+0.5, objectWorldPos.y, objectWorldPos.z);
+                    zoomIn(zoomcam, lookTarget);
+                    break;
+                case 'yarn': // also if yarn is selected
+                case 'yarn1':
+                case 'yarn2':
+                case 'crochet-basket':
+                    zoomcam.set(objectWorldPos.x+0.5, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
+                    lookTarget.set(objectWorldPos.x+0.5, objectWorldPos.y, objectWorldPos.z);
                     zoomIn(zoomcam, lookTarget);
                     break;
             }
-            // zoomIn();
             console.log('clicked object:', selectedObject.name);
         }
         return;
     }
 }
-window.addEventListener('click', onPointerClick, false);
+window.addEventListener('click', clickObject, false);
 
-// zooms in where x, y, z are the camera position, then angles correctly 
+// zooms in to camera position, then angles correctly 
 function zoomIn(cameraPos, lookatPos) {
-    // gsap.killTweensOf(camera.position);
-    // gsap.killTweensOf(look);
+    gsap.killTweensOf(camera.position);
+    gsap.killTweensOf(look);
 
     gsap.to(camera.position, {
         x: cameraPos.x, y: cameraPos.y, z: cameraPos.z,
@@ -85,31 +108,41 @@ function zoomIn(cameraPos, lookatPos) {
         onUpdate: () => camera.lookAt(look)
     });
     handlePopup(clickedObject.name);
+    zoomed = true;
+    console.log('zoomed', look);
 }
 
 // always zooms out to default position
 async function zoomOut() {
+    gsap.killTweensOf(camera.position);
+    gsap.killTweensOf(look);
+
     gsap.to(camera.position, {
      x: defaultCameraPos.x, y: defaultCameraPos.y, z: defaultCameraPos.z,
       duration: 2,
+      ease: 'power2.inOut'
     });
     gsap.to(look, {
         x: defaultTarget.x, y: defaultTarget.y, z: defaultTarget.z,
         duration: 2,
         ease: 'power2.inOut',
-        onUpdate: () => camera.lookAt(look)
+        onUpdate: () => camera.lookAt(look),
     });
 
+    // https://netizenorg.github.io/netnet-standard-library/docs/#dom/getAll
     nn.getAll('.popup').forEach(async popup => {
-        popup.css('display', 'block');
-        await nn.sleep(10);
         popup.css('opacity', 0);
+        await nn.sleep(1500);
+        popup.css('display', 'none');
     })
 
     nn.get('#backButton').css('display', 'none');
-    await nn.sleep(10);
+    await nn.sleep(2000);
     nn.get('#backButton').css('opacity', 0);
     // alert('thie function ran');
+    //console.log('zoomout camera at: ', camera.position);
+    zoomed = false;
+    console.log('zoomed out look: ', look);
   }
 
 function goBack(event) {
@@ -124,6 +157,7 @@ async function handlePopup(objectName) {
         nn.get('#' + dict[objectName]).css('display', 'block');
         await nn.sleep(10);
         nn.get('#' + dict[objectName]).css('opacity', 1);
+        nn.get('#' + dict[objectName]).css('pointer-events', 'auto');
         console.log("popup handled: ", objectName);
     } else {
         console.log("popup not handled for ", objectName);

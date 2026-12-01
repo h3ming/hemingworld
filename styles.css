@@ -8,34 +8,84 @@ body {
 }
 
 .popup {
-    background: pink;
+    background: rgb(89, 93, 216);
+    max-width: 25%;
+    max-height: 60%;
     padding: 20px;
+    border-style: ridge;
+    border-width: 10px;
+    border-color: green;
     
     position: absolute;
     z-index: 10;
-    right: 100px;
-    bottom: 50px;
+    right: 10%;
+    bottom: 5%;
     
     display: none;
     opacity: 0;
     transition: opacity 2s;
+
+    pointer-events: none;
   }
 
-  button {
+#backButton {
     position: absolute;
     top: 5%;
     left: 3%;
-    border-radius: 40%;
-    padding: 2%;
-    border-style: ridge;
-    border-width: 10px;
-    border-color: #bd3030;
+    font-size: 1em;
+    padding: 10%;
+    /* border-radius: 1%; */
+    padding: 10px 20px;
+    /* border-style: ridge;
+    border-width: 1px; */
+    /* border-color: #bd3030; */
     background: blueviolet;
-
+    padding: 0%;
     display: none;
-    opacity: 0;
+    opacity: 1;
     transition: opacity 2s;
     /* display: none; */
     /* z-index: 10; */
     /* display: none; */
+  }
+
+  /* ========================Intro ============================= */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #111827;
+    color: #ffffff;
+    transition: opacity 2s;
+  }
+
+  /* ======================== POPUP STYLING ========================== */
+
+  #monitor-popup {
+    margin: 0 auto;
+    left: 50%;
+    bottom: 50%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    color: white;
+  }
+
+  #cat-popup {
+    overflow: hidden;
+    top: 10%;
+  }
+
+  #cat-popup img{
+    width: 50%;
+    height: 50%;
+  }
+
+  #blender-popup {
+    left: 10%;
+    top: 10%;
+    max-width: 30%;
   }
