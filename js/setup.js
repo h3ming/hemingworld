@@ -40,9 +40,9 @@ function createScene() {
     document.body.appendChild(renderer.domElement);
     document.body.style.margin = 0;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    scene.add(new THREE.AmbientLight(0xffffff, 2));
     const dir = new THREE.DirectionalLight(0xffffff, 0.8);
-    dir.position.set(0.2, 0, 0.2);
+    dir.position.set(0.2, 0.2, 0.1);
     scene.add(dir);
 }
 

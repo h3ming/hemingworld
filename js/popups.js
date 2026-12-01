@@ -11,7 +11,14 @@ const dict = {
     'shrimpbowl': 'shrimpbowl-popup',
     'blender_cube': 'blender-popup',
     'cat': 'cat-popup',
-    'crochet_basket': 'crochet-popup'
+    'books_1': 'book-popup',
+    'books_2': 'book-popup',
+    'books_3': 'book-popup',
+    'books_4': 'book-popup',
+    'books_5': 'book-popup',
+    'book': 'book-popup',
+    // 'crochet_basket': 'crochet-popup'
+
 }
 
 /* https://github.com/mrdoob/three.js/blob/master/examples/webgl_geometry_terrain_raycast.html*/
@@ -42,7 +49,7 @@ function clickObject(event) {
                 '| selectedObject:', selectedObject?.name);
     if (event.target.closest('.popup, #backButton')) return; 
     if (selectedObject) { // object can't be null
-        if (selectedObject.name in dict && !zoomed) {
+        if (selectedObject.name in dict && !zoomed && !intro) {
             clickedObject = selectedObject;
             // objectWorldPos.copy(objPositions[clickedObject.name]);
             clickedObject.getWorldPosition(objectWorldPos);
@@ -75,13 +82,17 @@ function clickObject(event) {
                     lookTarget.set(objectWorldPos.x+0.5, objectWorldPos.y, objectWorldPos.z);
                     zoomIn(zoomcam, lookTarget);
                     break;
-                case 'yarn': // also if yarn is selected
-                case 'yarn1':
-                case 'yarn2':
-                case 'crochet-basket':
-                    zoomcam.set(objectWorldPos.x+0.5, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
-                    lookTarget.set(objectWorldPos.x+0.5, objectWorldPos.y, objectWorldPos.z);
-                    zoomIn(zoomcam, lookTarget);
+                case 'books_1':
+                case 'books_2':
+                case 'books_3':
+                case 'books_4':
+                case 'books_5':
+                case 'book':
+                    // zoomcam.set(objectWorldPos.x, objectWorldPos.y + 0.1, objectWorldPos.z + 1);
+                    // lookTarget.set(objectWorldPos.x, objectWorldPos.y, objectWorldPos.z);
+                    // zoomIn(zoomcam, lookTarget);
+                    // playOnce('bookAction');
+                    // playReverse('bookAction');
                     break;
             }
             console.log('clicked object:', selectedObject.name);
@@ -132,13 +143,14 @@ async function zoomOut() {
     // https://netizenorg.github.io/netnet-standard-library/docs/#dom/getAll
     nn.getAll('.popup').forEach(async popup => {
         popup.css('opacity', 0);
-        await nn.sleep(1500);
+        await nn.sleep(1000);
         popup.css('display', 'none');
     })
 
-    nn.get('#backButton').css('display', 'none');
-    await nn.sleep(2000);
     nn.get('#backButton').css('opacity', 0);
+    await nn.sleep(1000);
+    nn.get('#backButton').css('display', 'none');
+    
     // alert('thie function ran');
     //console.log('zoomout camera at: ', camera.position);
     zoomed = false;

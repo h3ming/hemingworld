@@ -11,43 +11,115 @@
   <body>
     <div id="intro">
       <h1>welcome to HEMINGWORLD</h1>
+      <h2>you may think of this site as a digital garden of digital gardens</h2>
+  
       <button class="enter-button" onclick="enterSite()">enter</button>
+      <p>also disclaimer this site is still under construction so it's rather ugly but everything is functioning properly at least</p>
     </div>
     <button type="button" id="backButton" onclick="zoomOut()">Back</button>
-    <div class="popup">
+    <!-- <div class="popup">
         <h3>information</h3>
          <p>
             this is some information
          </p>   
-    </div>
+    </div> -->
     <div class="popup" id="poster-popup">
-      <p>i love my chemical romance so fucking much</p>
+      <h1>MCR Poster</h1>
+      <p>my chemical romance is my favourite band of all time, I've been listening to them since 2012 and have been lucky enough to see them live 6 times</p>
     </div>
     <div class="popup" id="monitor-popup">
-      <p>i suppose this is where i'll put more website stuff</p>
-      <a href="https://h3ming.github.io/css/">css art</a>
-      <a href="/assets/websites/SecretWorld/" target="_blank">w1</a>
-      <a href="/assets/websites/FingerWorld/" target="_blank">w2</a>
-      <a href="/assets/websites/HelloWorld/" target="_blank">w2</a>
+      <h1>Some random one-off explorations in html/css</h1>
+      <ul>
+        <li><a href="https://h3ming.github.io/css/" target="_blank">CSS Art</a></li>
+        <li><a href="/assets/websites/fall.html" target="_blank">Fall Digital Garden</a></li>
+        <li><a href="/assets/websites/SecretWorld/" target="_blank">Secret</a></li>
+        <li><a href="/assets/websites/FingerWorld/" target="_blank">FingerWorld</a></li>
+      </ul>
+     
+      <!-- <a href="/assets/websites/HelloWorld/" target="_blank">w2</a> -->
     </div>
     <div class="popup" id="shrimpbowl-popup">
-      <p>information about my shrimp</p>
-      <a href="https://h3ming.github.io/ShrimpWorld/">Archived Shrimped Page</a>
+      <h1>the shrimpbowl</h1>
+      <p>I maintain a shrimp tank!</p> 
+      <img src="assets/shrimptank.jpg">
+      <p>Check out my
+        <a href="https://h3ming.github.io/ShrimpWorld/" target="_blank">archived shrimp blog</a>
+        for more information.  </p>
     </div>
     <div class="popup" id="blender-popup">
-      <p>my blender things will be here</p>
+      <h1>Dawdlings in Blender</h1>
+      <p>During the pandemic, I started learning 3D modelling for fun. Here are some things I've made over the years</p>
+      <div class="gallery" id="blender-gallery">
+        <figcaption>
+          <img src="assets/blender/antfire.gif">
+        </figcaption>
+        <figcaption>
+          <img src="assets/blender/chicagodog.gif">
+        </figcaption>
+        <figcaption>
+          <img src="assets/blender/mushroom.png">
+        </figcaption>
+        <figcaption>
+          <img src="assets/blender/froggy_chair.gif">
+        </figcaption>
+        <figcaption>
+          <img src="assets/blender/roomFront.png">
+        </figcaption>
+        <figcaption>
+          <img src="assets/blender/oranges.png">
+        </figcaption>
+        <figcaption>
+          <img src="assets/blender/pochita.gif">
+        </figcaption>
+        <figcaption>
+          <img src="assets/blender/rabbit_cny.png">
+        </figcaption>
+      </div>
     </div>
     <div class="popup" id="cat-popup">
+      <h1>on cats</h1>
       <p>
-        We found <a src="/assets/websites/" target="_blank">Finger</a> 
+        I have one cat and have been fostering cats since 2023.
+        </p>
+        <p>
+        We found <a href="/assets/websites/FingerWorld/index.html" target="_blank">Finger</a> 
         on our driveway the day after I came home from graduation and he's been with us ever since.
+        </p>
         <br>
-        <img src="/assets/cats/baby_finger.JPG" alt="baby finger">
+        <img id="finger-pic" src="/assets/cats/baby_finger.JPG" alt="baby finger" width="50%">
         <br>
-        I've been fostering cats since 2023. [images of cats and their names] </p>
+        <br>
+        Here is a list of cats I've fostered, most recent to oldest: </p>
+        <div class="gallery" id="cats-gallery">
+          <figure>
+            <img src="assets/cats/loomy.jpeg">
+            <figcaption>Loomy</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cats/potato.JPG">
+            <figcaption>Potato</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cats/buster.JPG">
+            <figcaption>Buster</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cats/binghei.JPG">
+            <figcaption>Bingbing (orange) & Heihei (black)</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cats/Fiona.JPG">
+            <figcaption>Felicity</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cats/jacinda.jpeg">
+            <figcaption>Jacinda</figcaption>
+          </figure>
+        </div>
     </div>
-    <div class="popup" id="crochet-popup">
-      <p> i need it?</p>maybe this will be there
+    <div class="popup" id="book-popup">
+      <h1>books i like</h1>
+      <p>I like to read science fiction and fantasy novels and some comic books</p>
     </div>
   </body>
   <script src="/js/setup.js"></script>

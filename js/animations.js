@@ -18,13 +18,14 @@ function loadAnimations() {
 
 // helper function from claude
 // play once and hold the last frame
-function playOnce(name) {
+async function playOnce(name) {
     const action = actions[name];
     if (!action) return;
     action.setLoop(THREE.LoopOnce);
     action.clampWhenFinished = true;
     action.timeScale = 1;
     action.reset().play();
+    
 }
 
 // helper function from claude

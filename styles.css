@@ -8,13 +8,13 @@ body {
 }
 
 .popup {
-    background: rgb(89, 93, 216);
+    background: rgb(201, 130, 85);
     max-width: 25%;
     max-height: 60%;
     padding: 20px;
     border-style: ridge;
     border-width: 10px;
-    border-color: green;
+    border-color: rgb(164, 81, 14);
     
     position: absolute;
     z-index: 10;
@@ -28,6 +28,12 @@ body {
     pointer-events: none;
   }
 
+.popup img {
+  width: 90%;
+  margin-inline: auto;
+  display: block;
+}
+
 #backButton {
     position: absolute;
     top: 5%;
@@ -39,11 +45,11 @@ body {
     /* border-style: ridge;
     border-width: 1px; */
     /* border-color: #bd3030; */
-    background: blueviolet;
+    background: rgb(205, 104, 54);
     padding: 0%;
     display: none;
     opacity: 1;
-    transition: opacity 2s;
+    transition: opacity 1s;
     /* display: none; */
     /* z-index: 10; */
     /* display: none; */
@@ -54,22 +60,27 @@ body {
     position: fixed;
     inset: 0;
     z-index: 1000;
+    background-image: url("assets/intro.webp");
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    background: #111827;
+    background-position: center;
+    /* background: #111827; */
     color: #ffffff;
-    transition: opacity 2s;
+    transition: opacity 1s;
+
+    /* display: none; */
   }
 
   /* ======================== POPUP STYLING ========================== */
 
   #monitor-popup {
     margin: 0 auto;
-    left: 50%;
-    bottom: 50%;
+    left: 13%;
+    bottom: 30%;
+    max-width: 30%;
+    width: 100%;
     background-color: rgba(0, 0, 0, 0.5); 
     color: white;
   }
@@ -77,15 +88,37 @@ body {
   #cat-popup {
     overflow: hidden;
     top: 10%;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
-  #cat-popup img{
+  #finger-pic {
+    padding: 1%;
+  }
+
+  /* #cat-popup img{
     width: 50%;
     height: 50%;
-  }
+  } */
 
   #blender-popup {
     left: 10%;
     top: 10%;
     max-width: 30%;
+    overflow: hidden;
+    overflow-y: auto; 
+  }
+
+ .gallery img {
+    width: 80%;
+    padding: 5%;
+    padding-bottom: 2%;
+  }
+
+  .gallery figure {
+    margin: 0;
+    width: 100%;
+    text-align: center;
   }

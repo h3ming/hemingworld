@@ -4,7 +4,7 @@
 - [x] model more stuff
 - [x] fix wall texture
 - [] figure out better lighting?? super dark rn
-- [] add loadin screen
+- [x] add loading screen
 
 ## Camera
 - [x] fix zoomout 
@@ -23,6 +23,18 @@
 ~~- [x] crochet baskets (eh)~~
 - [] SHRIMP TANK
 - [x] blender animation
+
+## Polish
+- [] better textures for all
+- [] book animation
+- [] something on the bookshelf front
+- [] pc blinking
+- [] highlight when clickable selection
+- [] looping video on screen
+
+
+## For later 
+- [] side drawer with accurate radio clock
 
 # Bug tracker
 - occasionally screen flickers 
